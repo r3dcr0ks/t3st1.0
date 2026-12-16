@@ -246,7 +246,13 @@
     // Daca site-ul e servit de server.js, cererea merge la backend-ul real (se vede in DevTools > Network).
     // Pe hosting static (GitHub Pages, file://, python -m http.server) nu exista backend,
     // asa ca raspunsul e calculat local, cu exact aceeasi logica.
-    var faraServer = false;
+    // Daca nu exista backend, tinem minte (pe durata sesiunii) ca sa nu mai incercam la fiecare cerere.
+    function faraServer(seteaza) {
+        try {
+            if (seteaza) sessionStorage.setItem("cnpFaraServer", "1");
+            return sessionStorage.getItem("cnpFaraServer") === "1";
+        } catch (e) { return !!seteaza; }
+    }
 
     function raspunsLocal(ruta, optiuni) {
         var r = trateaza(ruta, optiuni.body);
@@ -259,9 +265,11 @@
     }
 
     function cnpFetch(ruta, optiuni) {
-        var local = function () { faraServer = true; return raspunsLocal(ruta, optiuni); };
-        if (!faraServer && typeof fetch === "function" && typeof location !== "undefined" && /^https?:$/.test(location.protocol)) {
-            return fetch(ruta, optiuni).then(function (r) {
+        var local = function () { faraServer(true); return raspunsLocal(ruta, optiuni); };
+        if (!faraServer() && typeof fetch === "function" && typeof location !== "undefined" && /^https?:$/.test(location.protocol)) {
+            // URL relativ, ca sa mearga si cand site-ul sta intr-un subfolder (ex. GitHub Pages: /t3st1.0/)
+            var url = ruta === "/" ? "./" : ruta.slice(1);
+            return fetch(url, optiuni).then(function (r) {
                 return r.headers.get("X-Cnp-Backend") ? r : local();
             }, local);
         }

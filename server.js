@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /*
- * Backend pentru copia cnpgenerator.ro: acelasi API HTTP ca serverul original.
+ * Backend CNP Lab: acelasi API HTTP ca serverul cnpgenerator.ro (vezi BACKEND.md).
  * Fara dependinte: doar Node.js (>= 14).
  *
  *   node server.js            # http://localhost:3000
  *   PORT=8080 node server.js
  *
  * Rute:
- *   GET  /, /bulk-cnp-generator, /verificare-cnp, /verificare-bulk-cnp, /contact  -> paginile HTML
+ *   GET  /, /bulk-cnp-generator, /verificare-cnp, /verificare-bulk-cnp  -> paginile HTML
  *   POST /                     {Sex, DataNasterii, Roman, Judet, Cod}  -> "CNP"
  *   POST /bulk-cnp-generator   {Quantity}                               -> ["CNP", ...]
  *   POST /verificare-cnp       {Cnp}                                    -> {year, month, ..., isValid, message}
@@ -33,7 +33,8 @@ const MIME = {
     ".ico": "image/x-icon",
     ".svg": "image/svg+xml",
     ".txt": "text/plain; charset=utf-8",
-    ".md": "text/plain; charset=utf-8"
+    ".md": "text/plain; charset=utf-8",
+    ".webmanifest": "application/manifest+json"
 };
 
 // Rutele "curate" ale site-ului original -> fisierele .html
@@ -41,8 +42,7 @@ const PAGINI = {
     "/": "index.html",
     "/bulk-cnp-generator": "bulk-cnp-generator.html",
     "/verificare-cnp": "verificare-cnp.html",
-    "/verificare-bulk-cnp": "verificare-bulk-cnp.html",
-    "/contact": "contact.html"
+    "/verificare-bulk-cnp": "verificare-bulk-cnp.html"
 };
 
 function trimite(res, status, type, body) {

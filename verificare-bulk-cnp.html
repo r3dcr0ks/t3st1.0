@@ -1,21 +1,78 @@
-<!DOCTYPE html><html lang=ro><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Acest program poate verifica &#xEE;n bulk mai multe coduri numerice personale. Introduce&#x21B;i mai multe CNP-uri &#x219;i programul le va valida." />
-<meta name="keywords" content="verificare cnp in bulk, bulk cnp" />
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validare CNP în bulk · CNP Lab</title>
+  <meta name="description" content="Verifică mai multe CNP-uri deodată.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Validare CNP în bulk · CNP Lab">
+  <meta property="og:description" content="Verifică mai multe CNP-uri deodată.">
+  <meta property="og:site_name" content="CNP Lab">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-md bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="img/logo.svg" alt="" width="32" height="32"> CNP Lab
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#meniu"
+              aria-controls="meniu" aria-expanded="false" aria-label="Deschide meniul">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="meniu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Generator</a></li>
+          <li class="nav-item"><a class="nav-link" href="bulk-cnp-generator.html">Generare bulk</a></li>
+          <li class="nav-item"><a class="nav-link" href="verificare-cnp.html">Validare</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="verificare-bulk-cnp.html">Validare bulk</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-<link rel="canonical" href="https://cnpgenerator.ro/verificare-bulk-cnp" />
+  <main class="container py-4 py-md-5 flex-grow-1">
+    <h1 class="h2 mb-2">Validare CNP în bulk</h1>
+    <p class="lead text-secondary mb-4">Verifică mai multe CNP-uri deodată: câte unul pe linie sau separate prin virgulă.</p>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-body p-4">
+            <form id="form-validare-bulk">
+              <label class="form-label" for="cnp-uri">CNP-uri</label>
+              <textarea id="cnp-uri" rows="8" class="form-control cnp-mono mb-3" required
+                        placeholder="6040315123455&#10;1870429420417, 2990219469000"></textarea>
+              <button type="submit" class="btn btn-primary btn-lg w-100">Validează</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div id="sumar" class="fw-semibold mb-2" aria-live="polite"></div>
+        <ul id="lista-validare" class="list-group lista-rezultate"></ul>
+        <p class="small text-secondary mt-3 mb-0">Un rezultat „Valid” înseamnă doar că formatul e corect, nu că
+          CNP-ul aparține unei persoane reale. Pentru detaliile unui singur cod, folosește
+          <a href="verificare-cnp.html">Validare</a>.</p>
+      </div>
+    </div>
+  </main>
 
-<meta property="og:url" content="https://cnpgenerator.ro/verificare-bulk-cnp" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Verificare Bulk CNP - Cod Numeric Personal" />
-<meta property="og:description" content="Acest program poate verifica &#xEE;n bulk mai multe coduri numerice personale. Introduce&#x21B;i mai multe CNP-uri &#x219;i programul le va valida." />
-<meta property="og:image" content="https://cnpgenerator.ro/images/thumbnails/cnpgenerator.png" />
-<meta property="og:site_name" content="CNP Generator" />
+  <footer class="border-top bg-white py-3 small text-secondary">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 CNP Lab · CNP-uri fictive, doar pentru testare. Nu este un serviciu oficial.</span>
+      <a href="https://github.com/r3dcr0ks/t3st1.0">Cod sursă</a>
+    </div>
+  </footer>
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Verificare Bulk CNP - Cod Numeric Personal">
-<meta name="twitter:description" content="Acest program poate verifica &#xEE;n bulk mai multe coduri numerice personale. Introduce&#x21B;i mai multe CNP-uri &#x219;i programul le va valida.">
-<meta name="twitter:image" content="https://cnpgenerator.ro/images/thumbnails/cnpgenerator.png">
-<title>Verificare Bulk CNP - Cod Numeric Personal</title><link rel=preload fetchpriority=high as=image href=images/logo.webp type=image/webp><link rel="shortcut icon" href=images/favicon.ico><link href=css/rezultat.min.css rel=stylesheet><body><header id=topnav class="defaultscroll sticky"><div class=container><a class=logo href=index.html> <picture><source type=image/webp srcset=images/logo.webp><img src=images/logo.png width=167 height=50 class=logo-light-mode alt="CNP Generator logo"> </picture> </a><div class=menu-extras><div class=menu-item><a role=button aria-label="toggle menu" class=navbar-toggle id=isToggle onclick=toggleMenu()><div class=lines><span></span> <span></span> <span></span></div></a></div></div><div id=navigation><ul class=navigation-menu><li><a class=sub-menu-item href=index.html>Generator CNP</a><li><a class=sub-menu-item href=bulk-cnp-generator.html>Generare CNP Bulk</a><li><a class=sub-menu-item href=verificare-cnp.html>Validare CNP</a><li><a class=sub-menu-item href=verificare-bulk-cnp.html>Validare CNP Bulk</a><li><a class=sub-menu-item href=contact.html>Contact</a></ul></div></div></header><section class="bg-half-170 d-table w-100"><div class=container-lg><div class=row><h1 class="text-center mb-4">Verificare Bulk CNP - Cod Numeric Personal</h1><div class="col-lg-12 mb-4"><div class="card rounded border-0 shadow"><div class=card-body><div class="content mt-2 pt-2"><div class=row><form id=form><div><div class=mb-3><label class=form-label>CNP de validat: <span class=text-danger>*</span></label><div class="form-icon position-relative"><i data-feather=user class="fea icon-sm icons"></i> <textarea name=cnp id=cnp rows=4 class="form-control ps-5" placeholder="Introduceti un CNP pe fiecare linie sau separate prin virgula" required></textarea></div></div></div></form><div class="col-lg-12 mt-2 mb-0"><div class=d-grid><button type=button id=btnRandomNumber onclick=RandomNumber() class="btn btn-primary btn-lg">Valideaza CNP</button></div></div></div><div class="row mt-4"><ul class=list-group id=list-group></ul></div></div></div></div></div></div><div class=row><div class=col-md-12><h2>Validare în bulk a CNP-urilor</h2><p class=text-justify>Acest program poate valida în bulk mai multe cnp-uri. Puteți introduce cnp-urile câte unul pe fiecare linie sau separate prin virgulă.<p class=text-justify>Este important de menționat că cnp-urile chiar dacă sunt valide, nu înseamnă că aparțin unor persoane reale.</div></div></div></section><footer class=footer><div class="footer-py-30 footer-bar"><div class="container text-center"><div class="row align-items-center"><div class=col-sm-6><div class=text-sm-start><p class=mb-0>© 2026 CNP Generator - Site realizat de <a href=https://calculeazaonline.ro>CalculeazaOnline.ro</a></div></div></div></div></div></footer><a href=# onclick=topFunction() id=back-to-top class="back-to-top fs-5"> <i data-feather=arrow-up class="fea icon-sm icons align-middle"> </i></a><script src=js/feather.min.js></script><script src=js/bundle.min.js></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"WebSite","url":"https://cnpgenerator.ro/","name":"CNP Generator"}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Verificare Bulk CNP - Cod Numeric Personal","operatingSystem":"Web Browser","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"RON"}}</script><script src=js/cnp.js></script><script>document.addEventListener("DOMContentLoaded",function(){document.querySelector("#cnp").focus();});function RandomNumber(){var listGroup=document.querySelector("#list-group");listGroup.innerHTML="";var form=document.querySelector("#form");if(form.checkValidity()){var cnp=document.querySelector("#cnp").value;if(cnp){var obiect=JSON.stringify({Cnp:cnp});cnpFetch("/verificare-bulk-cnp",{method:"POST",body:obiect,headers:{"Content-Type":"application/json"},}).then(function(response){return response.json();}).then(function(data){if(data){console.log(data);for(var i=0;i<data.length;i++){console.log(data[i]);var li=document.createElement("li");li.classList.add("list-group-item");li.classList.add("d-flex");li.classList.add("justify-content-between");li.classList.add("align-items-center");li.innerHTML=data[i].cnp;var span=document.createElement("span");span.classList.add("badge");if(data[i].valid){span.classList.add("bg-success");}
-else{span.classList.add("bg-danger");}
-span.classList.add("rounded-pill");span.innerHTML=data[i].valid?"Valid":"Invalid";li.appendChild(span);listGroup.appendChild(li);}}
-else{}}).catch(function(error){console.error(error);});}}else{form.reportValidity();}}</script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/cnp.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,36 +1,49 @@
-# t3st1.0 — copie statică a cnpgenerator.ro
+# CNP Lab
 
-Recreare a site-ului [cnpgenerator.ro](https://cnpgenerator.ro) (generator și validator de CNP), ca site static:
-același HTML, CSS, JS, aceleași imagini și texte, iar pe desktop paginile arată identic cu originalul.
+Generator și validator de CNP (cod numeric personal) pentru testare: generare unică sau în bulk (până la 1000),
+validare unică sau în bulk. CNP-urile generate sunt fictive, doar pentru teste și exemple.
 
 ## Pagini
 
-| Fișier | Original |
+| Fișier | Ce face |
 | --- | --- |
-| `index.html` | `/` – Generator CNP |
-| `bulk-cnp-generator.html` | `/bulk-cnp-generator` – Generare CNP Bulk (max. 1000) |
-| `verificare-cnp.html` | `/verificare-cnp` – Validare CNP |
-| `verificare-bulk-cnp.html` | `/verificare-bulk-cnp` – Validare CNP Bulk |
-| `contact.html` | `/contact` – Contact |
+| `index.html` | Generator CNP (sex, dată, țară, județ, număr de ordine) |
+| `bulk-cnp-generator.html` | Generare în bulk, cu copiere și descărcare `.txt` |
+| `verificare-cnp.html` | Validare + decodare (sex, dată, județ); explicația cifrei de control |
+| `verificare-bulk-cnp.html` | Validare mai multor CNP-uri deodată |
 
-## Diferențe față de original
+## Cum rulează
 
-- Originalul generează și validează CNP-urile pe server (ASP.NET Core). Aici logica e în `js/cnp.js`, servită de
-  `server.js` cu același API (aceleași rute, coduri HTTP și răspunsuri, byte cu byte). Scripturile paginilor sunt
-  cele originale, doar `fetch(...)` a fost înlocuit cu `cnpFetch(...)`.
-- Feather Icons și jQuery sunt incluse local (`js/`, `lib/`), nu de pe CDN.
-- Formularul de contact păstrează validarea, dar nu trimite mesaje (nu există server); reCAPTCHA a fost scos.
-- Linkurile sunt relative (`*.html`), deci site-ul merge și deschis direct din disc, și pe GitHub Pages.
-
-## Backend
-
-Cum funcționează serverul original (API, algoritm, ordinea verificărilor, bug-uri): vezi **[BACKEND.md](BACKEND.md)**.
+- **Ca site static** (GitHub Pages, orice hosting, sau deschis din disc): toată logica rulează în browser.
+- **Cu backend**: `npm start` pornește `server.js` (Node, fără dependințe) pe `http://localhost:3000`.
+  Paginile trimit atunci cererile la server (se văd în DevTools → Network).
 
 ```bash
-npm start   # site + backend pe http://localhost:3000 (server.js, fără dependințe)
-npm test    # compară backend-ul cu 124 de răspunsuri reale ale serverului original
+npm start   # site + backend pe http://localhost:3000
+npm test    # testele backend-ului
 ```
 
-Fără server (de ex. GitHub Pages sau `python3 -m http.server`), paginile rulează aceeași logică direct în browser.
+### Publicare pe GitHub Pages
 
-Conținutul, logo-ul și designul aparțin autorilor cnpgenerator.ro (CalculeazaOnline.ro).
+Settings → Pages → Source: „Deploy from a branch” → alege branch-ul și folderul `/ (root)` → Save.
+Site-ul apare la `https://<utilizator>.github.io/<repo>/`. Dacă adresa diferă de
+`https://r3dcr0ks.github.io/t3st1.0/`, actualizează `og:image` din pagini.
+
+Pe telefon, din meniul browserului, „Adaugă pe ecranul principal” îl instalează ca aplicație (`manifest.webmanifest`).
+
+## Structură
+
+| Fișier | Rol |
+| --- | --- |
+| `js/cnp.js` | Logica CNP (generare, validare, API). Rulează în Node și în browser. |
+| `js/app.js` | Interfața paginilor |
+| `server.js` | Backend HTTP opțional |
+| `css/site.css` | Stiluri proprii, peste Bootstrap 5 (`css/bootstrap.min.css`, `js/bootstrap.bundle.min.js`, licență MIT) |
+| `img/` | Logo, favicon, iconițe pentru telefon, imagine de previzualizare |
+| `test/` | Teste pentru backend |
+| `BACKEND.md` | Analiza backend-ului cnpgenerator.ro, după care e modelat API-ul |
+
+## Origine
+
+API-ul și regulile de validare reproduc comportamentul serverului cnpgenerator.ro, analizat din exterior
+(detalii în [BACKEND.md](BACKEND.md)). Interfața, textele și logo-ul sunt proprii; proiectul nu e afiliat cu cnpgenerator.ro.

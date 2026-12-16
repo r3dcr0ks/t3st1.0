@@ -167,7 +167,7 @@ empty pieces, and runs §7 on each one. The response echoes the original piece (
 | --- | --- |
 | `js/cnp.js` | All the logic: `genereaza`, `genereazaBulk`, `verifica`, `verificaBulk`, `trateaza(route, body)` → `{status, type, body}`. Runs in Node **and** in the browser. |
 | `server.js` | Node HTTP server, no dependencies. Serves the pages (with the original clean URLs) and the 4 POST endpoints. Adds an `X-Cnp-Backend` header. |
-| `*.html` | Pages; their scripts call `cnpFetch(route, …)`. When served by `server.js` this is a real HTTP call, visible in DevTools → Network. On static hosting (GitHub Pages, `file://`) there is no backend, so `cnpFetch` falls back to running `js/cnp.js` in the browser. |
+| `*.html` + `js/app.js` | The pages (own design, not the original's). They call `cnpFetch(route, …)`: a real HTTP call when served by `server.js` (visible in DevTools → Network). On static hosting (GitHub Pages, `file://`) there is no backend, so `cnpFetch` runs `js/cnp.js` in the browser instead. |
 | `test/raspunsuri-original.json` | 124 real request/response pairs captured from cnpgenerator.ro |
 | `test/backend.test.js` | `npm test`: replays them against the replica (status + body must be byte-identical), plus checks on the random endpoints |
 

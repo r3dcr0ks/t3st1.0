@@ -1,18 +1,89 @@
-<!DOCTYPE html><html lang=ro><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Genereaza CNP" />
-<meta name="keywords" content="bulk cnp generator, bulk cod numeric personal, mass cnp generator" />
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generare CNP în bulk · CNP Lab</title>
+  <meta name="description" content="Generează până la 1000 de CNP-uri fictive odată, pentru date de test.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Generare CNP în bulk · CNP Lab">
+  <meta property="og:description" content="Generează până la 1000 de CNP-uri fictive odată, pentru date de test.">
+  <meta property="og:site_name" content="CNP Lab">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-md bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="img/logo.svg" alt="" width="32" height="32"> CNP Lab
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#meniu"
+              aria-controls="meniu" aria-expanded="false" aria-label="Deschide meniul">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="meniu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Generator</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="bulk-cnp-generator.html">Generare bulk</a></li>
+          <li class="nav-item"><a class="nav-link" href="verificare-cnp.html">Validare</a></li>
+          <li class="nav-item"><a class="nav-link" href="verificare-bulk-cnp.html">Validare bulk</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-<link rel="canonical" href="https://cnpgenerator.ro/bulk-cnp-generator" />
+  <main class="container py-4 py-md-5 flex-grow-1">
+    <h1 class="h2 mb-2">Generare CNP în bulk</h1>
+    <p class="lead text-secondary mb-4">Până la 1000 de CNP-uri aleatoare dintr-o singură apăsare, de exemplu pentru a popula o bază de date de test.</p>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card">
+          <div class="card-body p-4">
+            <form id="form-bulk">
+              <label class="form-label" for="numar">Câte CNP-uri?</label>
+              <input id="numar" type="number" class="form-control form-control-lg mb-3" value="10" min="1" max="1000" required>
+              <button type="submit" class="btn btn-primary btn-lg w-100">Generează</button>
+            </form>
+          </div>
+        </div>
+        <p class="small text-secondary mt-3 mb-0">Datele de naștere sunt alese între 1970 și 1999 (persoane adulte),
+          cu sex, județ și număr de ordine aleatoare. Aproximativ unul din cinci coduri e de rezident străin (7/8).</p>
+      </div>
+      <div class="col-lg-7">
+        <div id="rezultate" class="d-none">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span id="numar-rezultate" class="fw-semibold me-auto"></span>
+            <button type="button" id="copiaza-tot" class="btn btn-outline-primary btn-sm">Copiază tot</button>
+            <button type="button" id="descarca" class="btn btn-outline-secondary btn-sm">Descarcă .txt</button>
+          </div>
+        </div>
+        <ul id="lista" class="list-group lista-rezultate"></ul>
+      </div>
+    </div>
+    <div class="mt-4">
+    <div class="alert alert-warning small mb-0" role="note">
+      <strong>Atenție:</strong> un CNP corect ca format poate aparține, din întâmplare, unei persoane reale.
+      Folosește aceste coduri doar pentru teste, exemple sau date fictive, nu pentru a completa
+      formulare reale în numele altcuiva.
+    </div>
+    </div>
+  </main>
 
-<meta property="og:url" content="https://cnpgenerator.ro/bulk-cnp-generator" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Genereaza Coduri Numerice Personale in Bulk" />
-<meta property="og:description" content="Genereaza CNP" />
-<meta property="og:image" content="https://cnpgenerator.ro/images/thumbnails/cnpgenerator.png" />
-<meta property="og:site_name" content="CNP Generator" />
+  <footer class="border-top bg-white py-3 small text-secondary">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 CNP Lab · CNP-uri fictive, doar pentru testare. Nu este un serviciu oficial.</span>
+      <a href="https://github.com/r3dcr0ks/t3st1.0">Cod sursă</a>
+    </div>
+  </footer>
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Genereaza Coduri Numerice Personale in Bulk">
-<meta name="twitter:description" content="Genereaza CNP">
-<meta name="twitter:image" content="https://cnpgenerator.ro/images/thumbnails/cnpgenerator.png">
-<title>Genereaza Coduri Numerice Personale in Bulk</title><link rel=preload fetchpriority=high as=image href=images/logo.webp type=image/webp><link rel="shortcut icon" href=images/favicon.ico><link href=css/rezultat.min.css rel=stylesheet><body><header id=topnav class="defaultscroll sticky"><div class=container><a class=logo href=index.html> <picture><source type=image/webp srcset=images/logo.webp><img src=images/logo.png width=167 height=50 class=logo-light-mode alt="CNP Generator logo"> </picture> </a><div class=menu-extras><div class=menu-item><a role=button aria-label="toggle menu" class=navbar-toggle id=isToggle onclick=toggleMenu()><div class=lines><span></span> <span></span> <span></span></div></a></div></div><div id=navigation><ul class=navigation-menu><li><a class=sub-menu-item href=index.html>Generator CNP</a><li><a class=sub-menu-item href=bulk-cnp-generator.html>Generare CNP Bulk</a><li><a class=sub-menu-item href=verificare-cnp.html>Validare CNP</a><li><a class=sub-menu-item href=verificare-bulk-cnp.html>Validare CNP Bulk</a><li><a class=sub-menu-item href=contact.html>Contact</a></ul></div></div></header><section class="bg-half-170 d-table w-100"><div class=container-lg><div class=row><h1 class="text-center mb-4">Genereaza Coduri Numerice Personale in Bulk</h1><div class="col-lg-6 offset-lg-3 mb-4"><div class="card rounded border-0 shadow ms-lg-5"><div class=card-body><div class="content mt-2 pt-2"><div class=row><form id=form><div><div class=mb-3><label class=form-label for=quantity>Numar de CNP-uri: <span class=text-danger>*</span></label><div class="form-icon position-relative"><i data-feather=hash class="fea icon-sm icons"></i> <input type=number class="form-control form-control-lg ps-5" id=quantity name=quantity value=10 min=1 max=1000 required></div></div></div></form><div class="col-lg-12 mt-2 mb-0"><div class=d-grid><button type=button id=btnRandomNumber onclick=RandomNumber() class="btn btn-primary btn-lg">Genereaza CNP-uri</button></div></div></div></div><h3 class="card-title text-center text-primary mt-4" id=lblRandomNumberDown></h3></div></div></div><div class="col-lg-6 text-center offset-lg-3 mb-4" id=result></div></div><div class=row><div class=col-md-12><h2>Generator CNP Bulk</h2><p class=text-justify>Generatorul de CNP in Bulk este destinat in special programatorilor pentru a valida functiile create de ei. Poti sa generezi pana la <strong>1000 de CNP-uri</strong> la o apasare de buton. Dupa ce ai generat CNP-urile, poti sa le copiezi in clipboard cu un singur click pe butonul "Copiază CNP-urile".<p class=text-justify>Generatorul creeaza CNP-uri valide total aleator. CNP-urile sunt generate pe baza <a href=index.html>regulilor de formare</a> a codurilor numerice personale.<p class=text-justify>Generator de CNP in Bulk va genera cnp-uri atat pentru persoanele de sex masculin, cat si feminin, nascute in orice judet din tara. Practic asa poti verifica ca functiile create de tine sunt valide.</div></div></div></section><footer class=footer><div class="footer-py-30 footer-bar"><div class="container text-center"><div class="row align-items-center"><div class=col-sm-6><div class=text-sm-start><p class=mb-0>© 2026 CNP Generator - Site realizat de <a href=https://calculeazaonline.ro>CalculeazaOnline.ro</a></div></div></div></div></div></footer><a href=# onclick=topFunction() id=back-to-top class="back-to-top fs-5"> <i data-feather=arrow-up class="fea icon-sm icons align-middle"> </i></a><script src=js/feather.min.js></script><script src=js/bundle.min.js></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"WebSite","url":"https://cnpgenerator.ro/","name":"CNP Generator"}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Genereaza Coduri Numerice Personale in Bulk","operatingSystem":"Web Browser","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"RON"}}</script><script src=js/cnp.js></script><script>document.addEventListener("DOMContentLoaded",function(){document.querySelector("#quantity").focus();});function RandomNumber(){var form=document.querySelector("#form");if(form.checkValidity()){var quantity=document.querySelector("#quantity").value;if(quantity){var obiect=JSON.stringify({Quantity:quantity});cnpFetch("/bulk-cnp-generator",{method:"POST",body:obiect,headers:{"Content-Type":"application/json"},}).then(function(response){return response.json();}).then(function(data){var element=document.getElementById("result");element.innerHTML='';var ul=document.createElement('ul');ul.className='list-group';data.forEach(function(cnp){var li=document.createElement('li');li.className='list-group-item';li.textContent=cnp;ul.appendChild(li);});var btn=document.createElement('button');btn.className='btn btn-success btn-lg my-4';btn.textContent='Copiază CNP-urile';btn.onclick=function(){var text=data.join('\n');navigator.clipboard.writeText(text);};element.appendChild(btn);element.appendChild(ul);}).catch(function(error){console.log(error);});}}else{form.reportValidity();}}</script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/cnp.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
