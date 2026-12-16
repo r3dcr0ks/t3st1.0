@@ -1,0 +1,1044 @@
+[
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "1987-04-29",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 200,
+  "response": "\"1870429420417\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "0",
+   "DataNasterii": "2005-01-02",
+   "Roman": false,
+   "Judet": "70",
+   "Cod": "001"
+  },
+  "status": 200,
+  "response": "\"8050102700015\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "0",
+   "DataNasterii": "1850-01-02",
+   "Roman": true,
+   "Judet": "12",
+   "Cod": "999"
+  },
+  "status": 200,
+  "response": "\"4500102129995\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "2010-01-01",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 200,
+  "response": "\"5100101420419\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "1987-04-29",
+   "Roman": true,
+   "Judet": "99",
+   "Cod": "041"
+  },
+  "status": 200,
+  "response": "\"1870429990410\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "5",
+   "DataNasterii": "1987-04-29",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 200,
+  "response": "\"2870429420419\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": 1,
+   "DataNasterii": "1987-04-29",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 200,
+  "response": "\"1870429420417\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "DataNasterii": "1987-04-29",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 200,
+  "response": "\"2870429420419\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "1987-04-29",
+   "Roman": "true",
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 400,
+  "response": "Invalid model"
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 400,
+  "response": "Invalid model"
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "1987-04-29",
+   "Roman": true,
+   "Judet": "42"
+  },
+  "status": 400,
+  "response": "Invalid model"
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "1987-04-29",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "0411"
+  },
+  "status": 200,
+  "response": "\"18704294204117\""
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "1987-02-30",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 400,
+  "response": "Invalid model"
+ },
+ {
+  "route": "/",
+  "request": {
+   "Sex": "1",
+   "DataNasterii": "2099-12-31",
+   "Roman": true,
+   "Judet": "42",
+   "Cod": "041"
+  },
+  "status": 200,
+  "response": "\"5991231420414\""
+ },
+ {
+  "route": "/bulk-cnp-generator",
+  "request": {
+   "Quantity": "abc"
+  },
+  "status": 400,
+  "response": "Numarul de CNP-uri este invalid!"
+ },
+ {
+  "route": "/bulk-cnp-generator",
+  "request": {
+   "Quantity": "-1"
+  },
+  "status": 200,
+  "response": "[]"
+ },
+ {
+  "route": "/bulk-cnp-generator",
+  "request": {
+   "Quantity": "0"
+  },
+  "status": 200,
+  "response": "[]"
+ },
+ {
+  "route": "/bulk-cnp-generator",
+  "request": {},
+  "status": 200,
+  "response": "[]"
+ },
+ {
+  "route": "/bulk-cnp-generator",
+  "request": {
+   "Quantity": "2.5"
+  },
+  "status": 400,
+  "response": "Numarul de CNP-uri este invalid!"
+ },
+ {
+  "route": "/verificare-bulk-cnp",
+  "request": {
+   "Cnp": ""
+  },
+  "status": 400,
+  "response": "Dimensiune invalida a CNP-ului!"
+ },
+ {
+  "route": "/verificare-bulk-cnp",
+  "request": {
+   "Cnp": "\n,\n"
+  },
+  "status": 200,
+  "response": "[]"
+ },
+ {
+  "route": "/verificare-bulk-cnp",
+  "request": {
+   "Cnp": "1870429420410,abc\n2990219469000\r\n\n 123 "
+  },
+  "status": 200,
+  "response": "[{\"cnp\":\"1870429420410\",\"valid\":false},{\"cnp\":\"abc\",\"valid\":false},{\"cnp\":\"2990219469000\",\"valid\":true},{\"cnp\":\"123\",\"valid\":false}]"
+ },
+ {
+  "route": "/verificare-bulk-cnp",
+  "request": {
+   "Cnp": "2990219469000;1870429420417 2990219469000"
+  },
+  "status": 200,
+  "response": "[{\"cnp\":\"2990219469000;1870429420417 2990219469000\",\"valid\":false}]"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": ""
+  },
+  "status": 400,
+  "response": "Dimensiune invalida a CNP-ului!"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": " "
+  },
+  "status": 400,
+  "response": "Dimensiune invalida a CNP-ului!"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {},
+  "status": 400,
+  "response": "Dimensiune invalida a CNP-ului!"
+ },
+ {
+  "route": "/verificare-bulk-cnp",
+  "request": {
+   "Cnp": "--- , <a>&"
+  },
+  "status": 200,
+  "response": "[{\"cnp\":\"---\",\"valid\":false},{\"cnp\":\"\\u003Ca\\u003E\\u0026\",\"valid\":false}]"
+ },
+ {
+  "route": "/verificare-bulk-cnp",
+  "request": {
+   "Cnp": "18704-29420417\n1870 429420417, +2990219469000"
+  },
+  "status": 200,
+  "response": "[{\"cnp\":\"18704-29420417\",\"valid\":true},{\"cnp\":\"1870 429420417\",\"valid\":true},{\"cnp\":\"\\u002B2990219469000\",\"valid\":true}]"
+ },
+ {
+  "route": "/verificare-bulk-cnp",
+  "request": {
+   "Cnp": "2990219469000\r\n1870429420417"
+  },
+  "status": 200,
+  "response": "[{\"cnp\":\"2990219469000\",\"valid\":true},{\"cnp\":\"1870429420417\",\"valid\":true}]"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1870429420410"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Cifra de control nu este corecta!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "abc"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "123"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "abcdefghijklm"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina doar cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "2990219469000"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":2,\"day\":19,\"judet\":\"Bucure\\u015Fti - Sector 6\",\"codControl\":0,\"codPersonal\":\"900\",\"sex\":0,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "2990219469000"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":2,\"day\":19,\"judet\":\"Bucure\\u015Fti - Sector 6\",\"codControl\":0,\"codPersonal\":\"900\",\"sex\":0,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": " 1870429420417 "
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704294204170"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990232700014"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Ziua nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990232700012"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Ziua nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990229700016"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Anul nu este bisect!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990229700016"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Anul nu este bisect!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "2000229700019"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Anul nu este bisect!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "2000229700017"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Anul nu este bisect!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990431700017"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Luna nu are mai mult de 30 de zile!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990431700017"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Luna nu are mai mult de 30 de zile!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990930700016"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Cifra de control nu este corecta!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990930700012"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":9,\"day\":30,\"judet\":\"Universal\",\"codControl\":2,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990132700019"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Ziua nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990132700019"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Ziua nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990100700017"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Ziua nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990100700017"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Ziua nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1991331700014"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Luna nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1991331700014"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Luna nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990001700011"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Luna nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990001700016"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Luna nu este valida!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101990014"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Codul judetului nu este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101990014"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Codul judetului nu este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101470017"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":1,\"day\":1,\"judet\":\"Bucure\\u015Fti - Sector 7\",\"codControl\":7,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101470017"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":1,\"day\":1,\"judet\":\"Bucure\\u015Fti - Sector 7\",\"codControl\":7,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101480014"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":1,\"day\":1,\"judet\":\"Bucure\\u015Fti - Sector 8\",\"codControl\":4,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101480014"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":1,\"day\":1,\"judet\":\"Bucure\\u015Fti - Sector 8\",\"codControl\":4,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101490011"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Codul judetului nu este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101490011"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Codul judetului nu este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101530012"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Codul judetului nu este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101530012"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Codul judetului nu este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101000018"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Codul judetului nu este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101000018"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Codul judetului nu este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101700001"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":1,\"codPersonal\":\"000\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1990101700001"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":1,\"codPersonal\":\"000\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "0990101700018"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Prima cifra trebuie sa fie intre 1 si 9!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "0990101700018"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Prima cifra trebuie sa fie intre 1 si 9!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "5990101700017"
+  },
+  "status": 200,
+  "response": "{\"year\":2099,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":7,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "5990101700017"
+  },
+  "status": 200,
+  "response": "{\"year\":2099,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":7,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "3020101700019"
+  },
+  "status": 200,
+  "response": "{\"year\":1802,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":9,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "3020101700019"
+  },
+  "status": 200,
+  "response": "{\"year\":1802,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":9,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "9900101700010"
+  },
+  "status": 200,
+  "response": "{\"year\":1990,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":0,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "9900101700010"
+  },
+  "status": 200,
+  "response": "{\"year\":1990,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":0,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "4990101700015"
+  },
+  "status": 200,
+  "response": "{\"year\":1899,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":5,\"codPersonal\":\"001\",\"sex\":0,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "4990101700015"
+  },
+  "status": 200,
+  "response": "{\"year\":1899,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":5,\"codPersonal\":\"001\",\"sex\":0,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "6990101700019"
+  },
+  "status": 200,
+  "response": "{\"year\":2099,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":9,\"codPersonal\":\"001\",\"sex\":0,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "6990101700019"
+  },
+  "status": 200,
+  "response": "{\"year\":2099,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":9,\"codPersonal\":\"001\",\"sex\":0,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "7260101700011"
+  },
+  "status": 200,
+  "response": "{\"year\":1926,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":1,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "7260101700011"
+  },
+  "status": 200,
+  "response": "{\"year\":1926,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":1,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "7000101700011"
+  },
+  "status": 200,
+  "response": "{\"year\":2000,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":1,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "7000101700011"
+  },
+  "status": 200,
+  "response": "{\"year\":2000,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":1,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "7120101700012"
+  },
+  "status": 200,
+  "response": "{\"year\":2012,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":2,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "7120101700012"
+  },
+  "status": 200,
+  "response": "{\"year\":2012,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":2,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "7130101700010"
+  },
+  "status": 200,
+  "response": "{\"year\":1913,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":0,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "7130101700010"
+  },
+  "status": 200,
+  "response": "{\"year\":1913,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":0,\"codPersonal\":\"001\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "8990101700019"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Cifra de control nu este corecta!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "8990101700012"
+  },
+  "status": 200,
+  "response": "{\"year\":1999,\"month\":1,\"day\":1,\"judet\":\"Universal\",\"codControl\":2,\"codPersonal\":\"001\",\"sex\":0,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1900229700012"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Anul nu este bisect!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1900229700012"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Anul nu este bisect!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "2000229700012"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Anul nu este bisect!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "2000229700017"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul nu este valid! Anul nu este bisect!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "187042942041a"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina doar cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "+870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1 70429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "-870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704 29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "+1870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1870429420417+"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "a870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina doar cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1.70429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1870429420417a"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "a1870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704-29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1,870429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704294204-7"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1870429420417\t"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "1８70429420417"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina doar cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "00000000000000"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704/29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704_29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704(29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704ă29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704*29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704€29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "18704²29420417"
+  },
+  "status": 200,
+  "response": "{\"year\":1987,\"month\":4,\"day\":29,\"judet\":\"Bucure\\u015Fti - Sector 2\",\"codControl\":7,\"codPersonal\":\"041\",\"sex\":1,\"isValid\":true,\"message\":\"CNP-ul este valid!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "---"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ },
+ {
+  "route": "/verificare-cnp",
+  "request": {
+   "Cnp": "-"
+  },
+  "status": 200,
+  "response": "{\"year\":0,\"month\":0,\"day\":0,\"judet\":null,\"codControl\":0,\"codPersonal\":null,\"sex\":0,\"isValid\":false,\"message\":\"CNP-ul trebuie sa contina 13 cifre!\"}"
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "cnpgenerator-copie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Copie a cnpgenerator.ro: generator si validator de CNP, cu backend Node.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/backend.test.js"
+  },
+  "engines": { "node": ">=16" }
+}
